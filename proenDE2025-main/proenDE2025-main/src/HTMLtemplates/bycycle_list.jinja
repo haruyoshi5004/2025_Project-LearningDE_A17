@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自転車一覧表</title>
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/bycycle_list.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Leaflet CSSファイルの読み込み -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <!-- Leaflet JavaScriptファイルの読み込み -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        {% include 'sidever_base.jinja' %}
+        <div class="main-content">
+            <header>
+                <h2>自転車一覧表</h2>
+                <div id="number_page"></div>
+            </header>
+            <div class="bike-list-grid" id="bike-list-grid">
+            </div>
+            <div class="detail-button-area">
+                <div class="detail-button">詳細表示へ</a>
+                </div>
+            </div>
+        </div>
+</body>
+<script src="/js/bicycle_list.js" defer></script>
+
+</html>

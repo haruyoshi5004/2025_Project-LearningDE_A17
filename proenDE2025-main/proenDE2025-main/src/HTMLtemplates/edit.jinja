@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>属性編集</title>
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/edit.css">
+    <!-- Leaflet CSSファイルの読み込み -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <!-- Leaflet JavaScriptファイルの読み込み -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="/js/part_map.js" defer></script>
+</head>
+<body>
+     <div class="container">
+        <div class="sidebar">
+            <h1 class="system-title">By-Finder</h1>
+            {% include 'sidever_base.jinja' %}
+        </div>
+        
+        <div class="main-content">
+            <header>
+                <h2>属性編集</h2>
+            </header>
+            
+            <form action="/update_data" method="post" class="edit-form">
+                <div class="form-header">
+                    <h3>変更点があるものを選択してください</h3>
+                </div>
+                <div class="split-content">
+                    <div class="map-section">
+                        <div id="map" style="width:100%;height:100%;"></div>
+                        </div>
+                    <div class="details-section">
+                        <div class="input-group">
+                            <label class="label-box">経度：</label>
+                            <input type="text" name="longitude" value="{{ bicycleDetect.coordinate_x if bicycleDetect else '' }}">
+                        </div>
+                        <div class="input-group">
+                            <label class="label-box">緯度：</label>
+                            <input type="text" name="latitude" value="{{ bicycleDetect.coordinate_y if bicycleDetect else '' }}">
+                        </div>
+                        <div class="input-group">
+                            <label class="label-box pink-bg">自転車を記録した日時：</label>
+                            <input type="text" name="recorded_date" value="{{ bicycleDetect.detection_time.strftime('%Y-%m-%d %H:%M:%S') if bicycleDetect and bicycleDetect.detection_time else '' }}" readonly>
+                        </div>
+                        <div class="image-and-radio-group">
+                            <div class="image-upload-section">
+                                <h3 class="image-title">自転車画像</h3>
+                                        <div id="selectBikeBtn" class="image-box-upload" role="button" aria-label="自転車画像を選択">
+                                            <p>ファイルを<br>選択してください</p>
+                                        </div>
+                                        <input id="bikeImageInput" type="file" name="bike_image" accept="image/*" style="display: none;">
+                                        <div id="selectedBikeFileName" class="text-sm text-gray-700 mt-2" aria-live="polite"></div>
+                            </div>
+                            <div class="radio-section">
+                                <h3 class="radio-title">警告札の対応</h3>
+                                <div class="radio-group">
+                                    <label class="radio-label">
+                                        <input type="radio" name="warning_label" value="はい">
+                                        はい
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="warning_label" value="いいえ">
+                                        いいえ
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="update-button">更新</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const btn = document.getElementById('selectBikeBtn');
+    const input = document.getElementById('bikeImageInput');
+    const nameEl = document.getElementById('selectedBikeFileName');
+
+    if (btn && input && nameEl) {
+        btn.addEventListener('click', () => input.click());
+
+        input.addEventListener('change', () => {
+            if (!input.files || input.files.length === 0) {
+                nameEl.textContent = '';
+                return;
+            }
+            const file = input.files[0];
+            nameEl.textContent = `${file.name} (${Math.round(file.size/1024)} KB)`;
+        });
+    }
+});
+</script>
