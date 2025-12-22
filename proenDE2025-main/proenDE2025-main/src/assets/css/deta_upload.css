@@ -1,0 +1,150 @@
+:root {
+    /* 基本色（ここを変えれば一括で色が変わります） */
+    --brand-light: #c7eaf2;   /* 背景の水色（淡い） */
+    --brand: rgb(9, 32, 138);         /* 中間のブランド色（カードやボタンの背景） */
+    --brand-dark: #0f4e78;    /* コントラスト用（文字や強調） */
+}
+.content-box {
+    background-color: #ffffff; /* 必要なら淡色に変更せず白のまま */
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+.blue-btn {
+    background-color: var(--brand);
+    color: #ffffff;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: default; /* ログアウトの見た目をボタン風にしつつ、操作感は必要に応じて調整 */
+    transition: background-color 0.2s;
+}
+.pink-btn {
+    background-color: #f472b6;
+    color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.pink-btn:hover {
+    background-color: #ec4899;
+}
+.orange-btn {
+    background-color: #fb923c;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.orange-btn:hover {
+    background-color: #f97316;
+}
+.map-container {
+    position: relative;
+    background-color: #d1d5db;
+    height: 350px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #ccc;
+}
+.map-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.map-zoom {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.map-zoom button {
+    padding: 0.5rem;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    background: none;
+    font-size: 1.25rem;
+    cursor: pointer;
+    color: #4b5563;
+}
+.map-zoom button:first-child {
+    border-bottom: 1px solid #e5e7eb;
+}
+.map-controls {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 8px;
+    padding: 0.5rem;
+    font-size: 0.875rem;
+    color: #4b5563;
+}
+.search-bar {
+    background-color: #ffffff;
+    border-radius: 9999px;
+    padding: 0.5rem 1rem;
+    display: flex;
+    align-items: center;
+    border: 1px solid #e5e7eb;
+}
+.search-bar input {
+    flex-grow: 1;
+    border: none;
+    outline: none;
+    background: none;
+    padding-left: 0.5rem;
+}
+.search-bar button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #4b5563;
+}
+/* クリック不可にする（表示はそのまま） */
+.no-click {
+    pointer-events: none !important;
+    cursor: default !important;
+    opacity: 0.95;
+}
+/* ステップ番号ボタンを厳密に同一サイズにする */
+.step-number {
+    width: 96px;        /* w-24 相当 */
+    min-width: 96px;
+    height: 64px;       /* h-16 相当 */
+    min-height: 64px;
+    padding: 0;         /* .blue-btn の余白を打ち消す */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    box-sizing: border-box;
+    background-color: var(--brand);   /* ここでボタン色を合わせる */
+    color: #ffffff;
+    border-radius: 8px;
+}
+/* 選択済みファイル名の表示 */
+#selectedFileName {
+    margin-top: 0.5rem;
+    color: #374151;
+    font-size: 0.875rem;
+    word-break: break-all;
+}

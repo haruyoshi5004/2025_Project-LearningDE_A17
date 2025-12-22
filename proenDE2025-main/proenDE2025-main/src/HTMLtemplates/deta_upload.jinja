@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>データアップロード</title>
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/deta_upload.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="flex min-h-screen">
+    {% include 'sidever_base.jinja' %}
+    <div class="main-content">
+        <header>
+            <h1 class=>データアップロード</h1>
+        </header>
+
+        {# <div class="map-container">
+        </div> #}
+
+        <div class="flex space-x-6">
+            <div class="w-1/2 content-box">
+                <h2 class="text-lg font-bold mb-4">手順</h2>
+                <div class="flex flex-col space-y-4">
+                    <div class="flex items-center space-x-4 p-4 rounded-lg bg-gray-100">
+                        <div class="blue-btn step-number rounded-md no-click" aria-disabled="true" tabindex="-1">1.
+                        </div>
+                        <p class="text-sm">対象となる自転車地点を選ぶ</p>
+                    </div>
+                    <div class="flex items-center space-x-4 p-4 rounded-lg bg-gray-100">
+                        <div class="blue-btn step-number rounded-md no-click" aria-disabled="true" tabindex="-1">2.
+                        </div>
+                        <p class="text-sm">撮影された動画データをアップロードする</p>
+                    </div>
+                </div>
+            </div>
+            <div class="w-1/2 content-box flex flex-col justify-between">
+                <form id="uploadForm" action="/api/upload_files/" method="post" enctype="multipart/form-data">
+                    <div>
+                        <h2 class="text-lg font-bold mb-4">動画データのアップロード</h2>
+                        <p class="text-sm text-gray-600 mb-6">対象となる動画ファイルを選択してください</p>
+                        <div class="pink-btn mb-4" id="selectFileBtn" role="button">対象となる録画ファイルを選択</div>
+                        <!-- 非表示の file input と選択ファイル名表示 -->
+                        <input id="videoInput" type="file" name="files"
+                            accept="video/mp4, video/webm, video/ogg, .mp4, .mov, .avi, .wmv" style="display:none"
+                            multiple>
+                        <div id="selectedFileName" class="text-sm text-gray-700 mt-2" aria-live="polite"></div>
+                    </div>
+                    <div class="flex justify-end">
+                        <input type="submit" class="orange-btn">
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div id="sendResultCard" class="content-box mt-6" hidden>
+            <h2 class="text-lg font-bold mb-2">アップロード結果</h2>
+            <p id="sendResult" class="text-sm text-gray-700" aria-live="polite"></p>
+        </div>
+    </div>
+</body>
+<script src="/js/upload.js"> </script>
+</html>
+

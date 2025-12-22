@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ユーザ登録</title>
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/new_register.css">
+</head>
+
+<body>
+    <div class="container">
+        {% include 'sidever_base.jinja' %}
+        <div class="main-content">
+            <header>
+                <h2>ユーザ登録</h2>
+            </header>
+            <div class="container-center">
+                <div class="login-box">
+                    <form action="#" method="post">
+                        <div class="input-group">
+                            <label for="login-id">ログインID登録</label>
+                            <input type="text" id="login_id" name="login_id"
+                                required>
+                        </div>
+                        <div class="input-group">
+                            <label for="password">パスワード</label>
+                            <input type="password" id="password" name="password"
+                                required>
+                        </div>
+                        <div class="input-group">
+                            <label for="re-password">再入力パスワード</label>
+                            <input type="password" id="re-password" name="re-password"
+                                required>
+                        </div>
+                        <div class="button-group">
+                            <button type="button" class="back-button" onclick="location.href='index.jinja'">戻る</button>
+                            <button type="submit" class="register-button">登録</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+<script src="js/newRegister.js"></script>
+</html>

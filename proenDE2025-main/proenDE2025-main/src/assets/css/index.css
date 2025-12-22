@@ -1,0 +1,34 @@
+/* メインコンテンツのスタイル */
+.main-content {
+    flex-grow: 1;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+
+.main-content header {
+    background-color: #134272; /* 背景の画像が見えるように半透明 */
+    padding: 15px;
+}
+
+.main-content header h2 {
+    font-size: 1.5rem;
+    font-weight: normal;
+}
+
+.content-text {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 400px;
+}
+
+.content-text h1 {
+    font-size: 2.5rem;
+    font-weight: normal;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5); /* 文字を読みやすくするための影 */
+}
